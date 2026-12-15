@@ -1,8 +1,4 @@
-﻿databases:
-  - name: wanzar-db
-    plan: free
-
-services:
+﻿services:
   - type: web
     name: wanzar-be
     runtime: python
@@ -10,10 +6,6 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: wanzar-db
-          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: ALGORITHM
@@ -24,3 +16,4 @@ services:
         value: meet.jit.si
       - key: JITSI_ROOM
         value: Competition-Bibliotheques-Saida
+
