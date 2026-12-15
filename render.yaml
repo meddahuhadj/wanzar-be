@@ -1,16 +1,26 @@
+﻿databases:
+  - name: wanzar-db
+    plan: free
+
 services:
   - type: web
     name: wanzar-be
-    env: python
+    runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
-      DATABASE_URL:
-        fromDatabase: true
-      SECRET_KEY:
-        generate: true
-      ALGORITHM: "HS256"
-      ACCESS_TOKEN_EXPIRE_MINUTES: "30"
-      JITSI_DOMAIN: "meet.jit.si"
-      JITSI_ROOM: "Competition-Bibliotheques-Saida"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wanzar-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: JITSI_DOMAIN
+        value: meet.jit.si
+      - key: JITSI_ROOM
+        value: Competition-Bibliotheques-Saida
