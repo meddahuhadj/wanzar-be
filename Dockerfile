@@ -14,8 +14,8 @@ COPY . .
 EXPOSE 8000
 
 # Create non-root user for security
-RUN useradd --create-home --shell /bin/bash wanzar
+RUN useradd --create-home --shell /bin/bash wanzar && chown -R wanzar:wanzar /app
 USER wanzar
 
 # Start the application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}

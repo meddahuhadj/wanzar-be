@@ -615,7 +615,7 @@ async def websocket_endpoint(websocket: WebSocket, team_id: str):
 
             elif msg_type == "ping":
                 # Keepalive
-                await websocket.send_json({"type": "pong", "t": Date.now()})
+                await websocket.send_json({"type": "pong", "t": int(datetime.utcnow().timestamp() * 1000)})
 
     except WebSocketDisconnect:
         ws_manager.disconnect(websocket)
