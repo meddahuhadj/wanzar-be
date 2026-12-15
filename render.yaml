@@ -4,16 +4,7 @@
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --ws-ping-interval 20 --ws-ping-timeout 20
     envVars:
-      - key: SECRET_KEY
-        generateValue: true
-      - key: ALGORITHM
-        value: HS256
-      - key: ACCESS_TOKEN_EXPIRE_MINUTES
-        value: "30"
-      - key: JITSI_DOMAIN
-        value: meet.jit.si
-      - key: JITSI_ROOM
-        value: Competition-Bibliotheques-Saida
-
+      - key: LEGACY_COMPAT
+        value: "1"
